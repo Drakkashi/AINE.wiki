@@ -6,7 +6,7 @@ I recommend Notepad++ for editing your game. On the AINE website you will find r
 
 ___
 
-Following is a list of guides for learning how to get the most out of the Engine. The list goes chronologically from most the basic to the most advanced.
+Following is a list of guides for learning how to get the most out of the Engine. The list goes chronologically from the most basic to the most advanced.
 
 I recommend going through the _[Getting Started]()_ guide, and the Basic guides from top to bottom, if you're not already familiar with the Engine. This will teach you what's necessary to make a full fledged game of your own.
 
