@@ -18,8 +18,9 @@ _[Getting Started]()_
 * _[Basic: Displaying text and dialog]()_
 * _[Basic: Displaying images]()_
 * _[Basic: How to write smart code]()_
-* _[Advanced: Adding elements]()_
-* _[Advanced: Customizing GUI]()_
-* _[Advanced: Creating Modules]()_
+* _[Advanced: Creating Interaction]()_
+* _[Advanced: Displaying images]()_
+* _[Advanced: Customizing the GUI]()_
+* _[Advanced: Creating Modules (AS3)]()_
 
 For additional help, inspiration, and examples, you can see the _[Examples]()_ wiki page, or see the complete list of AINE language references on the website at <http://www.drakkashi.com/aine/references.php>
