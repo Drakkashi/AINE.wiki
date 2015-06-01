@@ -18,8 +18,8 @@ _[Getting Started]()_
 * _[Basic: Displaying text and dialog]()_
 * _[Basic: Displaying images]()_
 * _[Basic: How to write smart code]()_
-* _[Advanced: Creating Interaction]()_
-* _[Advanced: Displaying images]()_
+* _[Advanced: Creating Interaction II]()_
+* _[Advanced: Displaying images II]()_
 * _[Advanced: Customizing the GUI]()_
 * _[Advanced: Creating Modules (AS3)]()_
 
