@@ -2,13 +2,13 @@ This page will go through the concepts necessary to properly understand how the 
 
 ### Content
 
-1. [Understanding file relations](https://github.com/Drakkashi/AINE/wiki/Getting-Started#understanding-file-relations)
-    1. [Including files](https://github.com/Drakkashi/AINE/wiki/Getting-Started#including-files)
-        1. [Code](https://github.com/Drakkashi/AINE/wiki/Getting-Started#code)
-        2. [Images](https://github.com/Drakkashi/AINE/wiki/Getting-Started#images)
+1. [Understanding file relations](#understanding-file-relations)
+    1. [Including files](#including-files)
+        1. [Code](#code)
+        2. [Images](#images)
         3. _Sound_
-    2. [The Console](https://github.com/Drakkashi/AINE/wiki/Getting-Started#the-console)
-2. [Creating game objects](https://github.com/Drakkashi/AINE/wiki/Getting-Started#creating-objects)
+    2. [The Console](#the-console)
+2. [Creating game objects](#creating-game-objects)
     1. [The player](#the-player)
     2. Rooms and navigation
     3. Items
@@ -147,4 +147,3 @@ In addition to Strings, the Engine understands numeric values as being numbers. 
 The code stored within all game objects is mark-up code, except for Event objects which only contain script code. Mark-up code is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties all values must be of a single simple value. See _Basic: Creating Interaction_ for how to use the `Game_Start` event to make computations at start-up.
 
 ## The player
-
