@@ -10,10 +10,10 @@ This page will go through the concepts necessary to properly understand how the 
     2. [The Console](#the-console)
 2. [Creating game objects](#creating-game-objects)
     1. [The player](#the-player)
-    2. Rooms and navigation
-    3. Items
-    4. Characters
-3. Summary
+    2. [Rooms and navigation](#rooms-and-navigation)
+    3. _Items_
+    4. _Characters_
+3. _Summary_
 
 ---
 
@@ -146,4 +146,26 @@ In addition to Strings, the Engine understands numeric values as being numbers. 
 
 The code stored within all game objects is mark-up code, except for Event objects which only contain script code. Mark-up code is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties all values must be of a single simple value. See _Basic: Creating Interaction_ for how to use the `Game_Start` event to make computations at start-up.
 
+Now that you have learned how to create a game object, you are ready to create the Player object.
+
 ## The player
+
+The absolute minimum required to run a game in this Engine, is a Player object and a Room object for the player to start in. These are generated automatically by the Engine, if missing.
+
+The Player is a unique object, of which there is only one. When several Player objects are declared in the code, the Engine will merge those objects into a single Player object.
+
+The code for a player object can look like this:
+
+    Player:{
+        name: "myPlayerName"
+        image:
+        gender: 'male'
+        tooltip: "This is you."
+        desc: ""
+    }
+
+An instance name is not required for the Player object. The default instance name for the Player object is `player`, which is a reserved identifier for calling to the player in the code. If another instance name set for the Player object, that instance name will be used as an alias for calling the Player object.
+
+The image property of the Player object is used for the player portrait on the GUI. The Player object also has a gender property. If the image property is unset, and the gender property is set to either `male` or `female`, then the GUI will display a default male or female portrait for the player, respectively. For more details on the Player object, see <http://www.drakkashi.com/aine/ref/player.php>.
+
+## Rooms and navigation
