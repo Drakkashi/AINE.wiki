@@ -9,7 +9,7 @@ This page will go through the concepts necessary to properly understand how the 
         3. _Sound_
     2. [The Console](#the-console)
 2. [Creating game objects](#creating-game-objects)
-    1. [The player](#the-player)
+    1. [The Player](#the-player)
     2. [Rooms](#rooms)
         1. _Navigation_
     3. _Items_
@@ -149,7 +149,7 @@ The code stored within all game objects is mark-up code, except for Event object
 
 Now that you have learned how to create a game object, you are ready to create the Player object.
 
-## The player
+## The Player
 
 The absolute minimum required to run a game in this Engine, is a Player object and a Room object for the player to start in. These are generated automatically by the Engine, if missing.
 
