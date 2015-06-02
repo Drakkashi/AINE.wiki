@@ -10,7 +10,8 @@ This page will go through the concepts necessary to properly understand how the 
     2. [The Console](#the-console)
 2. [Creating game objects](#creating-game-objects)
     1. [The player](#the-player)
-    2. [Rooms and navigation](#rooms-and-navigation)
+    2. [Rooms](#rooms)
+        1. _Navigation_
     3. _Items_
     4. _Characters_
 3. _Summary_
@@ -168,4 +169,4 @@ An instance name is not required for the Player object. The default instance nam
 
 The image property of the Player object is used for the player portrait on the GUI. The Player object also has a gender property. If the image property is unset, and the gender property is set to either `male` or `female`, then the GUI will display a default male or female portrait for the player, respectively. For more details on the Player object, see <http://www.drakkashi.com/aine/ref/player.php>.
 
-## Rooms and navigation
+## Rooms
