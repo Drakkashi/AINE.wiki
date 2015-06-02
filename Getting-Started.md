@@ -8,13 +8,14 @@ This page will go through the concepts necessary to properly understand how the 
         2. [Images](https://github.com/Drakkashi/AINE/wiki/Getting-Started#images)
         3. _Sound_
     2. [The Console](https://github.com/Drakkashi/AINE/wiki/Getting-Started#the-console)
-2. [Creating the player](https://github.com/Drakkashi/AINE/wiki/Getting-Started#creating-the-player)
-3. Rooms and navigation
-4. Items
-5. Characters
-6. Summary
+2. [Creating game objects](https://github.com/Drakkashi/AINE/wiki/Getting-Started#creating-objects)
+    1. [The player](#the-player)
+    2. Rooms and navigation
+    3. Items
+    4. Characters
+3. Summary
 
-___
+---
 
 # Understanding file relations
 
@@ -91,4 +92,59 @@ If the previous step is causing you trouble, it may be a good idea to use the Co
 
 You can also print text to the Console at will, by using the `print()` function when coding, see <http://www.drakkashi.com/aine/ref/print.php>.
 
-# Creating the player
+# Creating game objects
+
+There are 6 types of game objects:
+
+* The Player object
+* Room objects
+* Item objects
+* Character objects
+* Generic objects
+* Event objects
+
+The Engine treats different object types differently, e.g. rooms can contain characters, while items can be carried by characters or placed in rooms. This means objects of different types have different restrictions (for instance a room cannot be carried by a character etc.), and objects are displayed on the GUI according to their type. Object types have been implemented to help authors control and display their game objects.
+
+It is important to understand how objects of different types interact with one another, and this guide will teach you exactly how each type works. In this guide we will disregard Event objects, as they are inherently different from all other objects. See _Basic: Creating Interaction_ on how to use Event objects.
+
+All variables and events has to be nested within a game object, so the first thing we must code is a game object to contain the rest of our code. For this example we will create a Generic object, named "holder", for holding some global variables for us. The minimum code for doing so looks like this
+
+    Object:holder
+
+The text before the `:` is the object type for the object, while the text after the `:` is the instance name of the object which is the identifier used in the code to call this object, in this case "holder".
+
+A Generic object has all the shared properties of the other types, but is neither of them. This means a Generic object has no inherent interaction with other objects, and cannot be displayed on the GUI, which makes the Generic object type ideal for storing global code and variables. For more details on Generic objects, see <http://www.drakkashi.com/aine/ref/object.php>.
+
+We will now prepare 4 properties for our Generic object, which should look something like this:
+
+    Object:holder{
+        name: "myName"
+        image: "logo"
+        desc: "myDescription"
+        tooltip: "myTooltip"
+    }
+
+These are the 4 properties shared among all object types: `name`, `image`, `tooltip`, and `desc`. The text before the `:` is the property identifier, while the text after the `:` is the variable to be stored in the property. The curly braces indicate where the code for the object begin and end.
+
+These 4 variables can only store a String. Strings are indicated by either `"` or `'` (String operators), and the text between two identical operators is the value of the String (the text which is stored by the string). This is required for the Engine to recognize what is text, and what is code.
+
+Properties declared by the object type are used by the Engine, which is the reason for the restrictions on these properties. In addition to the properties declared by the object type, you can also create your own properties which has no restrictions.
+
+Adding a property named "num", with a numeric value of `5`, and a property named "b", with a boolean value of `true`, the code can look like this:
+
+    Object:holder{
+        name: "myName"
+        image: "logo"
+        desc: "myDescription"
+        tooltip: "myTooltip"
+
+        num: 5
+        b: true
+    }
+
+In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects, in addition to numbers and Strings. `null` is the equivalent of a property with no assigned value.
+
+The code stored within all game objects is mark-up code, except for Event objects which only contain script code. Mark-up code is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties all values must be of a single simple value. See _Basic: Creating Interaction_ for how to use the `Game_Start` event to make computations at start-up.
+
+## The player
+
