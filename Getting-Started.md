@@ -2,13 +2,13 @@ This page will go through the concepts necessary to properly understand how the 
 
 ### Content
 
-1. Understanding file relations
-    1. Including files
-        1. Code
-        2. Images
+1. [Understanding file relations](https://github.com/Drakkashi/AINE/wiki/Getting-Started#understanding-file-relations)
+    1. [Including files](https://github.com/Drakkashi/AINE/wiki/Getting-Started#including-files)
+        1. [Code](https://github.com/Drakkashi/AINE/wiki/Getting-Started#code)
+        2. [Images](https://github.com/Drakkashi/AINE/wiki/Getting-Started#images)
         3. _Sound_
-    2. The Console
-2. Creating the player
+    2. [The Console](https://github.com/Drakkashi/AINE/wiki/Getting-Started#the-console)
+2. [Creating the player](https://github.com/Drakkashi/AINE/wiki/Getting-Started#creating-the-player)
 3. Rooms and navigation
 4. Items
 5. Characters
