@@ -16,12 +16,11 @@ The Advanced guides are for adept programmers and authors who want to take their
 
 * [Getting Started](wiki/Getting-Started)
 * [Basic: Creating Interaction](wiki/Creating-Interaction)
-* _Basic: Displaying text and dialog_
-* _Basic: Displaying images_
-* _Basic: How to write smart code_
+* _Basic: Displaying text and images_
+* _Basic: Playing sound and music_
+* _Basic: Optimized programming_
 * _Advanced: Creating Interaction II_
-* _Advanced: Displaying images II_
 * _Advanced: Customizing the GUI_
-* _Advanced: Creating Modules (AS3)_
+* _Advanced: Creating Modules_
 
 For additional help, inspiration, and examples, you can see the _Examples_ wiki page, or see the complete list of AINE language references at <http://www.drakkashi.com/aine/references.php>
