@@ -12,8 +12,8 @@ This page will go through the concepts necessary to properly understand how the 
     1. [The Player](#the-player)
     2. [Rooms](#rooms)
         1. [Navigation](#navigation)
+    4. [Characters](#characters)
     3. [Items](#items)
-    4. _Characters_
 3. _Summary_
 
 ---
@@ -194,9 +194,11 @@ A Room object can look like this:
         image: "someRoomImage"
     }
 
-Create a new `rooms` file in your data folder for storing room related code, and write this code to it.
+Create a new `rooms` file in your data folder for storing room related code, and write this code to it. Make sure to include it in the Config file.
 
-The name of the room the player is currently in will be displayed in the uppermost right corner of the screen, while the image of the room will be used as background. In this example, no background will be displayed, as we have no image with name given by the property.
+The name of the room the player is currently in will be displayed in the uppermost right corner of the screen, while the image of the room will be used as background. In this example, no background will be displayed, as we have no image with name given by the `image` property.
+
+![Room](http://drakkashi.com/aine/assets/github/room.png)
 
 Now that we have a Room object, we can set the starting room for the player, which should look something like this:
 
@@ -210,7 +212,7 @@ Now that we have a Room object, we can set the starting room for the player, whi
 
 In the future, the player will always start in the room given by the `start` property.
 
-For more details on the Room object, see <http://www.drakkashi.com/aine/ref/room.php>.
+For more details on Room objects, see <http://www.drakkashi.com/aine/ref/room.php>.
 
 ### Navigation
 
@@ -255,4 +257,100 @@ The `=` operator sets a path which goes between both rooms, so you will not have
 
 For more details on how to use navigation, see the related property descriptions of the Room object at <http://www.drakkashi.com/aine/ref/room.php>.
 
+## Characters
+
+Character objects are in many ways similar to the Player object, e.g. characters also have a `gender` property. As with player, the `gender` property can be used to display a default gender portrait for a character.
+
+![Default Male Portrait](http://drakkashi.com/aine/assets/github/character_male.png)
+![Default Female Portrait](http://drakkashi.com/aine/assets/github/character_female.png)
+
+Create a new `characters` file in your data folder for storing character related code. Make sure to include it in the Config file.
+
+Start by creating 2 Character objects:
+
+    Character: char1 {
+        gender: "female"
+    }
+
+    Character: char1 {
+        gender: "male"
+    }
+
+We now have a simple male and female character, which we need to place in a room. Unlike the Player object, Character objects do not have the `start` property. Instead, characters are placed in rooms from the Room object. This is done by using the `chars` property of the Room object:
+
+    Room: someRoom {
+        ...
+
+        chars: char1
+    }
+
+When placing a single character in a room, one can simply assign the instance name of the character to the `chars` property. However, if one wants to place several characters in the same room, one needs to tell the Engine that the assigned value is a list of characters, instead of a single entry:
+
+    Room: someRoom {
+        ...
+
+        chars: [char1,char2]
+    }
+
+The brackets indicate where the list begins and ends, while the comma is used to seperate entries in the list. For the `chars` property, all entries must be characters, but for custom properties it is possible to mix entry types. It is even possible to place a list within another list.
+
+For more details on Character objects, see <http://www.drakkashi.com/aine/ref/character.php>.
+
 ## Items
+
+Items are useful in the sense that they are the only item which can be carried by the player and characters.
+
+Create 2 item in your `player`, named "someItem" and "someOtherItem":
+
+    Item: someItem
+    Item: someOtherItem
+
+Place these items on the player, by using the `items` property. This is done similar to the `chars` property on Room objects:
+
+    Player:{
+        ...
+
+        items: [someItem,someOtherItem]
+    }
+
+Items carried by the player will show up in the player inventory, which is displayed underneath the character protrait.
+
+![Inventory](http://drakkashi.com/aine/assets/github/inventory.png)
+
+The `items` property can also be used on Character- and Room objects. Create two more items, one named "charItem" in the `characters` file, and another named "roomItem" in the `rooms` file.
+
+    Item: charItem
+
+    Item: roomItem
+
+Place the "charItem" on the female character, and the "roomItem" in the starting room:
+
+    Room: someRoom {
+        ...
+
+        chars: [char1,char2]
+        item: roomItem
+    }
+
+    Character: char1 {
+        gender: "female"
+        items: charItem
+    }
+
+Items placed in the current room can be seen in the upper right corner of the screen, right underneath the name of the room. Items carried by characters, however, are not visible to the player.
+
+![Room Items](http://drakkashi.com/aine/assets/github/room_items.png)
+
+You can set the display name of an item with the `name` property:
+
+    Item: someItem{
+        name: "Pen"
+    }
+
+    Item: someOtherItem{
+        name: "Paper"
+    }
+
+![Inventory](http://drakkashi.com/aine/assets/github/inventory2.png)
+
+For more details on Item objects, see <http://www.drakkashi.com/aine/ref/item.php>.
