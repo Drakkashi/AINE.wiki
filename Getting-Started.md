@@ -11,8 +11,8 @@ This page will go through the concepts necessary to properly understand how the 
 2. [Creating game objects](#creating-game-objects)
     1. [The Player](#the-player)
     2. [Rooms](#rooms)
-        1. _Navigation_
-    3. _Items_
+        1. [Navigation](#navigation)
+    3. [Items](#items)
     4. _Characters_
 3. _Summary_
 
@@ -170,3 +170,54 @@ An instance name is not required for the Player object. The default instance nam
 The image property of the Player object is used for the player portrait on the GUI. The Player object also has a gender property. If the image property is unset, and the gender property is set to either `male` or `female`, then the GUI will display a default male or female portrait for the player, respectively. For more details on the Player object, see <http://www.drakkashi.com/aine/ref/player.php>.
 
 ## Rooms
+
+Room objects are how the Engine understand different scenes in the game. They can also represent outdoor environment, and you can think of Room objects as being much like tiles in a board game, where the player can move from tile to tile, and each tile has different properties etc.
+
+A Room object can look like this:
+
+    Room: myRoom {
+        name: "myRoomName"
+        image: "myRoomImage"
+        tooltip:
+        desc:
+    }
+
+Now that we have a Room object, we can set the starting room for the player, which should look something like this:
+
+    Player:{
+        start: myRoom
+        name: "myPlayerName"
+        gender: 'male'
+        tooltip: "This is you."
+    }
+
+In the future, the player will start in the room set for the `start` property. For more details on the Room object, see <http://www.drakkashi.com/aine/ref/room.php>.
+
+### Navigation
+
+We need a way for the player to navigate between rooms, and the Engine has a system in place for this. The Engine has navigation arrows representing a compass by default, which allows the player to travel north, east, south, west, north-east, south-east, south-west, and north west.
+
+The default set of arrows can be replaced by another set that represents a cross, and simulates the player travelling forward, left, right, and backwards. You can change the navigation arrows by setting the `nav` property of the `<Game>` element in your Config file, see <http://www.drakkashi.com/aine/ref/game.php>.
+
+    <config>
+        <Game title="myTitle" nav="cross" />
+        <Load dir="data/player.txt"/>
+        <Image dir="assets/logo.png"/>
+    </config>
+
+Setting paths between rooms is done slightly differently from setting other properties. See example blow.
+
+    Room: northRoom {
+        sw = westRoom
+        se => eastRoom
+        south: southRoom
+    }
+    Room: westRoom
+    Room: eastRoom
+    Room: southRoom
+
+The text before the operator is the path in which the player can travel from the room containing the code, and the text after the operator is the room which the player will travel to. The `=` operator sets a path which goes between both rooms, so you will not have to declare another path going back from the room being navigated to. The `=>` operator sets a one-way path which goes from the room containing the code, to the room following the operator. The `:` operator is treated as being equivalent to the `=>`, see <http://www.drakkashi.com/aine/ref/north.php>.
+
+For more details on how to use navigation, see the related property descriptions of the Room object at <http://www.drakkashi.com/aine/ref/room.php>.
+
+## Items
