@@ -10,11 +10,11 @@ ___
 
 Following is a list of guides for learning how to get the most out of the Engine. The list goes chronologically from the most basic to the most advanced.
 
-I recommend going through the [Getting Started](https://github.com/Drakkashi/AINE/wiki/Getting-Started) guide, and the Basic guides from top to bottom, if you're not already familiar with the Engine. This will teach you what is necessary to make a full fledged game of your own.
+I recommend going through the [Getting Started](wiki/Getting-Started) guide, and the Basic guides from top to bottom, if you're not already familiar with the Engine. This will teach you what is necessary to make a full fledged game of your own.
 
 The Advanced guides are for adept programmers and authors who want to take their games even further, teaching such things as how to place an animated character in the background, creating a dynamic GUI, adding your own interface buttons, and writing your own engine intergrated functions in ActionScript 3.
 
-* [Getting Started](https://github.com/Drakkashi/AINE/wiki/Getting-Started)
+* [Getting Started](wiki/Getting-Started)
 * [Basic: Creating Interaction](wiki/Creating-Interaction)
 * _Basic: Displaying text and dialog_
 * _Basic: Displaying images_
