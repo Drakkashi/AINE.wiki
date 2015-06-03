@@ -6,7 +6,6 @@ This page will go through the concepts necessary to properly understand how the 
     1. [Including files](#including-files)
         1. [Code](#code)
         2. [Images](#images)
-        3. _Sound_
     2. [The Console](#the-console)
 2. [Creating game objects](#creating-game-objects)
     1. [The Player](#the-player)
@@ -383,7 +382,7 @@ In this guide you have been taught:
 * Object properties cannot take programming statements when declared.
 * Event objects are inherently different from other object types.
 * The Player object does not require an instance name as the only object.
-* How to write code to the Engine, and how to include images and sound.
+* How to write code to the Engine, and how to include images.
 * How to set a title for your game, and enable players to save their progress
 * How to create a Player object, and set a starting room for the player.
 * How to create Room objects and set paths between rooms, which the player can use to travel. 
