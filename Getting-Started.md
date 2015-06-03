@@ -14,7 +14,7 @@ This page will go through the concepts necessary to properly understand how the 
         1. [Navigation](#navigation)
     4. [Characters](#characters)
     3. [Items](#items)
-3. _Summary_
+3. [Summary](#summary)
 
 ---
 
@@ -104,7 +104,7 @@ There are 6 types of game objects:
 * Generic objects
 * Event objects
 
-In this guide we will disregard Event objects, as they are inherently different from all other objects. See _Basic: Creating Interaction_ on how to use Event objects.
+In this guide we will disregard Event objects, as they are inherently different from all other objects. See [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction) on how to use Event objects.
 
 The Engine treats object types differently, e.g. rooms can contain characters, while items can be carried by characters or placed in rooms. This means objects of different types have different restrictions (for instance a room cannot be carried by a character etc.), in addition to being displayed differently on the GUI. It is important to understand how objects of different types interact with one another, and this guide will teach you exactly how each type works.
 
@@ -147,7 +147,7 @@ Adding a property named "num", with a numeric value of `5`, and a property named
 
 In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects. `null` is the equivalent of no value.
 
-The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see _Basic: Creating Interaction_ on how to use the `Game_Start` event.
+The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction) on how to use the `Game_Start` event.
 
 Now that you have learned how to create a game object, you are ready to create the Player object.
 
@@ -364,3 +364,34 @@ You can set the display name of an item with the `name` property:
 ![Inventory](http://drakkashi.com/aine/assets/github/inventory2.png)
 
 For more details on Item objects, see <http://www.drakkashi.com/aine/ref/item.php>.
+
+# Summary
+
+The final result should look like this, when the game starts:
+
+![Final result](http://drakkashi.com/aine/assets/github/final1.png)
+
+The resolution is smaller than the default for it to better fit this page. See _Advanced: Customizing the GUI_ on how to change the resolution of the Engine.
+
+In this guide you have been taught:
+
+* The `Engine.swf` and `config.xml` files are the only files necessary for the Engine to run.
+* You can chane the name of the `Engine.swf`, `Engine.fla`, and `Engine.html` files.
+* The Console is useful for finding and correcting errors in the code.
+* There are default gender portraits for the Player- and Character objects. 
+* There are 2 sets of navigation arrows to choose from.
+* Object properties cannot take programming statements when declared.
+* Event objects are inherently different from other object types.
+* The Player object does not require an instance name as the only object.
+* How to write code to the Engine, and how to include images and sound.
+* How to set a title for your game, and enable players to save their progress
+* How to create a Player object, and set a starting room for the player.
+* How to create Room objects and set paths between rooms, which the player can use to travel. 
+* How to create Character objects and place these in rooms.
+* How to create Item objects and place these in rooms, and on the player and characters.
+* How to create a String to contain text.
+* How to create a list of items and characters.
+* How to use preset properties and create custom properties.
+* How to use images for the player, rooms and characters.
+
+### Next guide: [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction)
