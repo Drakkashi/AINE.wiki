@@ -147,7 +147,7 @@ Adding a property named "num", with a numeric value of `5`, and a property named
 
 In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects. `null` is the equivalent of no value.
 
-The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see [Basic: Creating Interaction](Creating-Interaction) on how to use the `Game_Start` event.
+The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see [Basic: Creating Interaction](Creating-Interaction) on how to use the `Game_Start` event listener.
 
 Now that you have learned how to create a game object, you are ready to create the Player object.
 
