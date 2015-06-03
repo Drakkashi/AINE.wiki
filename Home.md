@@ -15,7 +15,7 @@ I recommend going through the [Getting Started](https://github.com/Drakkashi/AIN
 The Advanced guides are for adept programmers and authors who want to take their games even further, teaching such things as how to place an animated character in the background, creating a dynamic GUI, adding your own interface buttons, and writing your own engine intergrated functions in ActionScript 3.
 
 * [Getting Started](https://github.com/Drakkashi/AINE/wiki/Getting-Started)
-* _Basic: Creating Interaction_
+* [Basic: Creating Interaction](/Creating-Interaction)
 * _Basic: Displaying text and dialog_
 * _Basic: Displaying images_
 * _Basic: How to write smart code_
