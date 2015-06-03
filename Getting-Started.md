@@ -104,19 +104,21 @@ There are 6 types of game objects:
 * Generic objects
 * Event objects
 
-The Engine treats different object types differently, e.g. rooms can contain characters, while items can be carried by characters or placed in rooms. This means objects of different types have different restrictions (for instance a room cannot be carried by a character etc.), and objects are displayed on the GUI according to their type. Object types have been implemented to help authors control and display their game objects.
+In this guide we will disregard Event objects, as they are inherently different from all other objects. See _Basic: Creating Interaction_ on how to use Event objects.
 
-It is important to understand how objects of different types interact with one another, and this guide will teach you exactly how each type works. In this guide we will disregard Event objects, as they are inherently different from all other objects. See _Basic: Creating Interaction_ on how to use Event objects.
+The Engine treats object types differently, e.g. rooms can contain characters, while items can be carried by characters or placed in rooms. This means objects of different types have different restrictions (for instance a room cannot be carried by a character etc.), in addition to being displayed differently on the GUI. It is important to understand how objects of different types interact with one another, and this guide will teach you exactly how each type works.
 
-All variables and events has to be nested within a game object, so the first thing we must code is a game object to contain the rest of our code. For this example we will create a Generic object, named "holder", for holding some global variables for us. The minimum code for doing so looks like this
+All variables and events have to be nested within a game object, so the first thing we must do is creating a game object to contain the rest of our code. For this example we will create a Generic object named "holder", for holding some global variables for us. The minimum code for doing so looks like this:
 
     Object:holder
 
-The text before the `:` is the object type for the object, while the text after the `:` is the instance name of the object which is the identifier used in the code to call this object, in this case "holder".
+Write it to your `player` file.
 
-A Generic object has all the shared properties of the other types, but is neither of them. This means a Generic object has no inherent interaction with other objects, and cannot be displayed on the GUI, which makes the Generic object type ideal for storing global code and variables. For more details on Generic objects, see <http://www.drakkashi.com/aine/ref/object.php>.
+The code before the `:` is the object type for the object, while the code after the `:` is the instance name of the object, which is the identifier used to call this object in the code: in this case "holder".
 
-We will now prepare 4 properties for our Generic object, which should look something like this:
+A Generic object has all the shared properties of the other types, but is neither of them. This means a Generic object has no inherent interaction with other objects, and cannot be displayed on the GUI, which makes the Generic object type ideal for storing global variables and events. For more details on Generic objects, see <http://www.drakkashi.com/aine/ref/object.php>.
+
+We will now prepare 4 properties for the Generic object, which could look something like this:
 
     Object:holder{
         name: "myName"
@@ -125,11 +127,11 @@ We will now prepare 4 properties for our Generic object, which should look somet
         tooltip: "myTooltip"
     }
 
-These are the 4 properties shared among all object types: `name`, `image`, `tooltip`, and `desc`. The text before the `:` is the property identifier, while the text after the `:` is the variable to be stored in the property. The curly braces indicate where the code for the object begin and end.
+These are the 4 properties shared among all object types: `name`, `image`, `tooltip`, and `desc`. The code before the `:` is the property identifier, while the code after the `:` is the value to be stored in the property. The curly braces indicate where the code for the object begins and ends.
 
-These 4 variables can only store a String. Strings are indicated by either `"` or `'` (String operators), and the text between two identical operators is the value of the String (the text which is stored by the string). This is required for the Engine to recognize what is text, and what is code.
+These 4 variables can only store a String. Strings are indicated by either `"` or `'` (string operators), and the text between two identical string operators is the value of the String (the text which is stored by the String). This is how the Engine recognizes what is text, and what is code.
 
-Properties declared by the object type are used by the Engine, which is the reason for the restrictions on these properties. In addition to the properties declared by the object type, you can also create your own properties which has no restrictions.
+Properties declared by an object type are used by the Engine, which is the reason for the restrictions on these properties. In addition to these properties, you can also create your own properties which has no restrictions.
 
 Adding a property named "num", with a numeric value of `5`, and a property named "b", with a boolean value of `true`, the code can look like this:
 
@@ -143,9 +145,9 @@ Adding a property named "num", with a numeric value of `5`, and a property named
         b: true
     }
 
-In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects, in addition to numbers and Strings. `null` is the equivalent of a property with no assigned value.
+In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects. `null` is the equivalent of no value.
 
-The code stored within all game objects is mark-up code, except for Event objects which only contain script code. Mark-up code is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties all values must be of a single simple value. See _Basic: Creating Interaction_ for how to use the `Game_Start` event to make computations at start-up.
+The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see _Basic: Creating Interaction_ on how to use the `Game_Start` event.
 
 Now that you have learned how to create a game object, you are ready to create the Player object.
 
@@ -159,45 +161,68 @@ The code for a player object can look like this:
 
     Player:{
         name: "myPlayerName"
-        image:
+        image: "logo"
         gender: 'male'
         tooltip: "This is you."
-        desc: ""
     }
+
+Replace the code in the `player` file with this.
 
 An instance name is not required for the Player object. The default instance name for the Player object is `player`, which is a reserved identifier for calling to the player in the code. If another instance name set for the Player object, that instance name will be used as an alias for calling the Player object.
 
-The image property of the Player object is used for the player portrait on the GUI. The Player object also has a gender property. If the image property is unset, and the gender property is set to either `male` or `female`, then the GUI will display a default male or female portrait for the player, respectively. For more details on the Player object, see <http://www.drakkashi.com/aine/ref/player.php>.
+The image property is used for the player portrait on the GUI. The value should be equal to the file name of the image you want to display, without the file type extension.
+
+![Player Portrait](http://drakkashi.com/aine/assets/github/player_portrait.png)
+
+You can also declare your own image names, see <http://www.drakkashi.com/aine/ref/image.php>.
+
+The Player object also has a gender property. If the image property has not value, and the gender property is set to either `male` or `female`, then the GUI will display a default male or female portrait for the player, respectively.
+
+![Default Male Portrait](http://drakkashi.com/aine/assets/github/player_male.png)
+![Default Female Portrait](http://drakkashi.com/aine/assets/github/player_female.png)
+
+For more details on the Player object, see <http://www.drakkashi.com/aine/ref/player.php>.
 
 ## Rooms
 
-Room objects are how the Engine understand different scenes in the game. They can also represent outdoor environment, and you can think of Room objects as being much like tiles in a board game, where the player can move from tile to tile, and each tile has different properties etc.
+Room objects are how the Engine understand different scenes in the game. They can also represent outdoor environment, and you can think of Room objects as being much like tiles in a board game, where the player can travel between tiles.
 
 A Room object can look like this:
 
-    Room: myRoom {
-        name: "myRoomName"
-        image: "myRoomImage"
-        tooltip:
-        desc:
+    Room: someRoom {
+        name: "someRoomName"
+        image: "someRoomImage"
     }
+
+Create a new `rooms` file in your data folder for storing room related code, and write this code to it.
+
+The name of the room the player is currently in will be displayed in the uppermost right corner of the screen, while the image of the room will be used as background. In this example, no background will be displayed, as we have no image with name given by the property.
 
 Now that we have a Room object, we can set the starting room for the player, which should look something like this:
 
     Player:{
-        start: myRoom
+        start: someRoom
         name: "myPlayerName"
+        image: "logo"
         gender: 'male'
         tooltip: "This is you."
     }
 
-In the future, the player will start in the room set for the `start` property. For more details on the Room object, see <http://www.drakkashi.com/aine/ref/room.php>.
+In the future, the player will always start in the room given by the `start` property.
+
+For more details on the Room object, see <http://www.drakkashi.com/aine/ref/room.php>.
 
 ### Navigation
 
-We need a way for the player to navigate between rooms, and the Engine has a system in place for this. The Engine has navigation arrows representing a compass by default, which allows the player to travel north, east, south, west, north-east, south-east, south-west, and north west.
+The Engine has navigation arrows representing a compass by default, which allows the player to travel north, east, south, west, north-east, south-east, south-west, and north west.
 
-The default set of arrows can be replaced by another set that represents a cross, and simulates the player travelling forward, left, right, and backwards. You can change the navigation arrows by setting the `nav` property of the `<Game>` element in your Config file, see <http://www.drakkashi.com/aine/ref/game.php>.
+![Compass Navigation](http://drakkashi.com/aine/assets/github/compass.png)
+
+The default set of arrows can be replaced by another set that represents a cross, and simulates the player travelling forward, left, right, and backwards. The player will not be able to travel diagonally with these navigation arrows.
+
+![Cross Navigation](http://drakkashi.com/aine/assets/github/cross.png)
+
+You can change the navigation arrows by setting the `nav` property of the `<Game>` element in your Config file, see <http://www.drakkashi.com/aine/ref/game.php>.
 
     <config>
         <Game title="myTitle" nav="cross" />
@@ -205,18 +230,28 @@ The default set of arrows can be replaced by another set that represents a cross
         <Image dir="assets/logo.png"/>
     </config>
 
-Setting paths between rooms is done slightly differently from setting other properties. See example blow.
+For this example we will be using the compass navigation arrows.
 
-    Room: northRoom {
-        sw = westRoom
-        se => eastRoom
-        south: southRoom
+Before the player can use the navigation arrows to travel, we need to set paths between rooms. This is done slightly differently from setting other properties. We will create 3 new Room objects and connect them with the starting room:
+
+    Room: someRoom {
+        northwest = westRoom
+        ne => eastRoom
+        s: southRoom
+
+        name: "someRoomName"
+        image: "someRoomImage"
     }
+
     Room: westRoom
     Room: eastRoom
     Room: southRoom
 
-The text before the operator is the path in which the player can travel from the room containing the code, and the text after the operator is the room which the player will travel to. The `=` operator sets a path which goes between both rooms, so you will not have to declare another path going back from the room being navigated to. The `=>` operator sets a one-way path which goes from the room containing the code, to the room following the operator. The `:` operator is treated as being equivalent to the `=>`, see <http://www.drakkashi.com/aine/ref/north.php>.
+The code before the operator is the direction in which the player can travel from the current room, and the code after the operator is the room which the player will travel to. There are several ways to declare a direction. For the full alias list for the `north` property, see <http://www.drakkashi.com/aine/ref/north.php>.
+
+The `=` operator sets a path which goes between both rooms, so you will not have to declare a path going back from the other room. The `=>` operator sets a one-way path from the current room. The `:` operator is treated as being equivalent to the `=>`. 
+
+![Red Navigation Arrows](http://drakkashi.com/aine/assets/github/arrows_red.png)
 
 For more details on how to use navigation, see the related property descriptions of the Room object at <http://www.drakkashi.com/aine/ref/room.php>.
 
