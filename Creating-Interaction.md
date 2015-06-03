@@ -5,6 +5,9 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 ### Content
 
 1. [Creating custom events](#creating-custom-events)
+    2. _Character interaction_
+    3. _Item interaction_
+        1. _Wear/Remove_
 2. _Using event listeners_
     1. _Enter- and leave events_
     2. _Game start events_
