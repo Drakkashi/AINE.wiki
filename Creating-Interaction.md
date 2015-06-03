@@ -4,14 +4,18 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 
 ### Content
 
-1. [Creating custom events](#creating-custom-events)
-    2. _Character interaction_
-    3. _Item interaction_
-        1. _Wear/Remove_
+1. _Event objects_
 2. _Using event listeners_
-    1. _Enter- and leave events_
-    2. _Game start events_
-3. _Summary_
+    1. _Game start events_
+    2. _Enter- and leave events_
+3. _Creating custom events_
+    1. _Item examples_
+        1. _Take/Drop_
+        2. _Wear/Remove_
+        3. _Container_
+    2. _Basic conversation_
+    3. _Branched events_
+4. _Summary_
 
 ---
 
