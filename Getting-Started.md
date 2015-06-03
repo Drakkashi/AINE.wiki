@@ -104,7 +104,7 @@ There are 6 types of game objects:
 * Generic objects
 * Event objects
 
-In this guide we will disregard Event objects, as they are inherently different from all other objects. See [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction) on how to use Event objects.
+In this guide we will disregard Event objects, as they are inherently different from all other objects. See [Basic: Creating Interaction](Creating-Interaction) on how to use Event objects.
 
 The Engine treats object types differently, e.g. rooms can contain characters, while items can be carried by characters or placed in rooms. This means objects of different types have different restrictions (for instance a room cannot be carried by a character etc.), in addition to being displayed differently on the GUI. It is important to understand how objects of different types interact with one another, and this guide will teach you exactly how each type works.
 
@@ -147,7 +147,7 @@ Adding a property named "num", with a numeric value of `5`, and a property named
 
 In addition to Strings, the Engine understands numeric values as being numbers. You can also write decimal numbers such as `5.5`. Properties can also store boolean values of `true` and `false`, `null`, and instance names of objects. `null` is the equivalent of no value.
 
-The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction) on how to use the `Game_Start` event.
+The code stored within all game objects is in markup language, except for Event objects, which only contain programming language. Markup language is not computed by the Engine, which means it does not recognize statements such as `5 + 5` for being `10`. When declaring properties, all values must be of a single simple value. For how to make computatons at start-up, see [Basic: Creating Interaction](Creating-Interaction) on how to use the `Game_Start` event.
 
 Now that you have learned how to create a game object, you are ready to create the Player object.
 
@@ -394,4 +394,4 @@ In this guide you have been taught:
 * How to use preset properties and create custom properties.
 * How to use images for the player, rooms and characters.
 
-**Next guide:** [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction)
+**Next guide:** [Basic: Creating Interaction](Creating-Interaction)
