@@ -376,7 +376,7 @@ The resolution is smaller than the default for it to better fit this page. See _
 In this guide you have been taught:
 
 * The `Engine.swf` and `config.xml` files are the only files necessary for the Engine to run.
-* You can chane the name of the `Engine.swf`, `Engine.fla`, and `Engine.html` files.
+* You can change the name of the `Engine.swf`, `Engine.fla`, and `Engine.html` files.
 * The Console is useful for finding and correcting errors in the code.
 * There are default gender portraits for the Player- and Character objects. 
 * There are 2 sets of navigation arrows to choose from.
@@ -394,4 +394,4 @@ In this guide you have been taught:
 * How to use preset properties and create custom properties.
 * How to use images for the player, rooms and characters.
 
-### Next guide: [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction)
+**Next guide:** [Basic: Creating Interaction](https://github.com/Drakkashi/AINE/wiki/Creating-Interaction)
