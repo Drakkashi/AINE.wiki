@@ -255,6 +255,16 @@ The `=` operator sets a path which goes between both rooms, so you will not have
 
 ![Red Navigation Arrows](http://drakkashi.com/aine/assets/github/arrows_red.png)
 
+Now change the code so you will not get stuck in a room when moving around:
+
+    Room: someRoom {
+        northwest = westRoom
+        ne = eastRoom
+        s = southRoom
+
+        ...
+    }
+
 For more details on how to use navigation, see the related property descriptions of the Room object at <http://www.drakkashi.com/aine/ref/room.php>.
 
 ## Characters
