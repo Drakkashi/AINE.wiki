@@ -370,7 +370,7 @@ The final result should look like this, when the game starts:
 
 ![Final result](http://drakkashi.com/aine/assets/github/final1.png)
 
-The resolution is smaller than the default for it to better fit this page. See _Advanced: Customizing the GUI_ on how to change the resolution of the Engine.
+The resolution is smaller than the default, for it to better fit this page. See _Advanced: Customizing the GUI_ on how to change the resolution of the Engine.
 
 In this guide you have been taught:
 
