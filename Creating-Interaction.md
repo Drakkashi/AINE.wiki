@@ -7,7 +7,7 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 1. [Introduction to Event objects](#introduction-to-event-objects)
 2. [Using event listeners](#using-event-listeners)
     1. [Game start events](#game-start-events)
-    2. [Enter- and leave events](#Enter--and-leave-events)
+    2. [Enter- and leave events](#enter--and-leave-events)
 3. _Creating custom events_
     1. _Item examples_
         1. _Take/Drop_
