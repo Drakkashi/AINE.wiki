@@ -1,13 +1,13 @@
-This page will go through the basic ways to create interaction in your game. This include such things as talking to other characters, picking up and dropping items etc.
+This page will go through the basic ways to create interaction in your game. This include such things as conversing with other characters and picking up items etc.
 
 This guide will continue from the previous guide, [Gettting Started](getting-started). If you have not already gone through this guide, I recommend going through it before you continue with this one, as you may otherwise face difficulty understanding the content of this page.
 
 ### Content
 
-1. _Event objects_
-2. _Using event listeners_
-    1. _Game start events_
-    2. _Enter- and leave events_
+1. [Introduction to Event objects](#introduction-to-event-objects)
+2. [Using event listeners](#using-event-listeners)
+    1. [Game start events](#game-start-events)
+    2. [Enter- and leave events](Enter--and-leave-events)
 3. _Creating custom events_
     1. _Item examples_
         1. _Take/Drop_
@@ -19,5 +19,71 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 
 ---
 
-# Creating custom events
+# Introduction to Event objects
 
+Event objects are objects declared within the Player, Room, Character, and Item objects. They are very different from the other objects, in the sense that they contain programming language instead of markup language, allowing for much more advanced code.
+
+Event objects do not have properties, and function souly as holders for programming code, which can be triggered in various ways when the object they are declared in is interacted with.
+
+The basic code for creating an Event object is similar to the other objects:
+
+    Event: Game_Start {
+    }
+
+>`Event` tells the Engine that the following code will be an Event object for the parent object, instead of a property. The code following the `:` is the event indentifier, which tells the Engine when to trigger the event. The `Game_Start` event listener tells the Engine to trigger this event at start-up, which is right after the Engine has finished loading the game. The curly braces indicate where the code within the Event begins and ends.
+
+For more details on Event objects, see <http://www.drakkashi.com/aine/ref/event.php>.
+
+# Using event listeners
+
+Event listeners are used to trigger events when the player interacts with the GUI in different ways. This guide will look at these event listeners:
+
+* Game_Start
+* Enter_Room
+* Enter_Room_First
+* Leave_Room
+* Leave_Room_First
+
+See _Advanced: Creating Interaction II_ for how to use the remaining event listeners.
+
+For the full list of event listeners, see <http://www.drakkashi.com/aine/references.php>. 
+
+## Game start events
+
+Event objects with the `Game_Start` event listener trigger at start-up. This is a useful event listener, since other object types cannot use programming language when declared. In some cases, one will want to use programming language before the game starts, e.g. for having items placed randomly. See _Advanced: Creating Interaction II_ on how to distribute items randomly.
+
+Write an empty `Game_Start` event to the Player object:
+
+    Player:{
+        ...
+
+        Event: Game_Start {
+        }
+    }
+
+We will use this event to set a description for the Player object:
+
+    Event: Game_Start {
+        desc = "You are carrying a " + someItem.name + " and a " + someOtherItem.name + "."
+        print(desc)
+            // output: "You are carrying a Pen and a Paper."
+    }
+
+>When using a property of the parent object, you do not need to prefix the property with the instance name of the object, as you can see with `desc` in this example. This is otherwise required for the Engine to know which object to read the property from, as with the `name` property of the items.
+
+>The `print()` function should output the value of the `desc` property to the Console at start-up, if open. `//` is a comment operator, and the remaining text on the same like after the operator will be ignored by the Engine. This comment is stating what the output should look like for this example. For more details on comment operators, see <http://www.drakkashi.com/aine/ref/comment.php>.
+
+You can also perform mathematical computatons with the `Game_Start` event listener:
+
+    Event: Game_Start {
+        ...
+
+        num = 5 + 5*10
+            // num is 55
+    }
+
+See _Advanced: Creating Interaction II_ for many more useful ways to use the `Game_Start` event listener.
+
+For more details on the `Game_Start` event listener, see <http://www.drakkashi.com/aine/ref/game_start.php>.
+
+## Enter- and leave events
