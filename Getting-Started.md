@@ -63,7 +63,7 @@ After you have created the file, you need to add a new line to your Config file,
         <Load dir="data/player.txt"/>
     </config>
 
-Make sure to write `player.aine` instead of `player.txt`, if that is how you saved it.
+>Make sure to write `player.aine` instead of `player.txt`, if that is how you saved it.
 
 You will now be able to write code to the Engine through the Code file. For more details on the `<Load>` element, see <http://www.drakkashi.com/aine/ref/load.php>.
 
@@ -82,7 +82,7 @@ After the Image file is in place, add another line to the Config file, so it loo
         <Image dir="assets/logo.png"/>
     </config>
 
-Make sure the file type extension matches the actual file type of the Image files you are importing. `jpg` or `jpeg` for JPEG files, and `png` for PNG files, etc.
+>Make sure the file type extension matches the actual file type of the Image files you are importing. `jpg` or `jpeg` for JPEG files, and `png` for PNG files, etc.
 
 The Image file will now be loaded by the Engine at start-up, and you will be able to call to it in your code. For more details on the `<Image>` element, see <http://www.drakkashi.com/aine/ref/image.php>.
 
@@ -111,9 +111,9 @@ All variables and events have to be nested within a game object, so the first th
 
     Object:holder
 
-Write it to your `player` file.
+>The code before the `:` is the object type for the object, while the code after the `:` is the instance name of the object, which is the identifier used to call this object in the code: in this case "holder".
 
-The code before the `:` is the object type for the object, while the code after the `:` is the instance name of the object, which is the identifier used to call this object in the code: in this case "holder".
+Write the code to your `player` file.
 
 A Generic object has all the shared properties of the other types, but is neither of them. This means a Generic object has no inherent interaction with other objects, and cannot be displayed on the GUI, which makes the Generic object type ideal for storing global variables and events. For more details on Generic objects, see <http://www.drakkashi.com/aine/ref/object.php>.
 
@@ -126,7 +126,7 @@ We will now prepare 4 properties for the Generic object, which could look someth
         tooltip: "myTooltip"
     }
 
-These are the 4 properties shared among all object types: `name`, `image`, `tooltip`, and `desc`. The code before the `:` is the property identifier, while the code after the `:` is the value to be stored in the property. The curly braces indicate where the code for the object begins and ends.
+>These are the 4 properties shared among all object types: `name`, `image`, `tooltip`, and `desc`. The code before the `:` is the property identifier, while the code after the `:` is the value to be stored in the property. The curly braces indicate where the code for the object begins and ends.
 
 These 4 variables can only store a String. Strings are indicated by either `"` or `'` (string operators), and the text between two identical string operators is the value of the String (the text which is stored by the String). This is how the Engine recognizes what is text, and what is code.
 
@@ -193,9 +193,9 @@ A Room object can look like this:
         image: "someRoomImage"
     }
 
-Create a new `rooms` file in your data folder for storing room related code, and write this code to it. Make sure to include it in the Config file.
-
 The name of the room the player is currently in will be displayed in the uppermost right corner of the screen, while the image of the room will be used as background. In this example, no background will be displayed, as we have no image with name given by the `image` property.
+
+Create a new `rooms` file in your data folder for storing room related code, and write this code to it. Make sure to include it in the Config file.
 
 ![Room](http://drakkashi.com/aine/assets/github/room.png)
 
@@ -248,9 +248,9 @@ Before the player can use the navigation arrows to travel, we need to set paths 
     Room: eastRoom
     Room: southRoom
 
-The code before the operator is the direction in which the player can travel from the current room, and the code after the operator is the room which the player will travel to. There are several ways to declare a direction. For the full alias list for the `north` property, see <http://www.drakkashi.com/aine/ref/north.php>.
+>The code before the operator is the direction in which the player can travel from the current room, and the code after the operator is the room which the player will travel to. There are several ways to declare a direction. For the full alias list for the `north` property, see <http://www.drakkashi.com/aine/ref/north.php>.
 
-The `=` operator sets a path which goes between both rooms, so you will not have to declare a path going back from the other room. The `=>` operator sets a one-way path from the current room. The `:` operator is treated as being equivalent to the `=>`. 
+>The `=` operator sets a path which goes between both rooms, so you will not have to declare a path going back from the other room. The `=>` operator sets a one-way path from the current room. The `:` operator is treated as being equivalent to the `=>`. 
 
 ![Red Navigation Arrows](http://drakkashi.com/aine/assets/github/arrows_red.png)
 
@@ -301,7 +301,7 @@ When placing a single character in a room, one can simply assign the instance na
         chars: [char1,char2]
     }
 
-The brackets indicate where the list begins and ends, while the comma is used to seperate entries in the list. For the `chars` property, all entries must be characters, but for custom properties it is possible to mix entry types. It is even possible to place a list within another list.
+>The brackets indicate where the list begins and ends, while the comma is used to seperate entries in the list. For the `chars` property, all entries must be characters, but for custom properties it is possible to mix entry types. It is even possible to place a list within another list.
 
 For more details on Character objects, see <http://www.drakkashi.com/aine/ref/character.php>.
 
@@ -370,7 +370,7 @@ The final result should look like this, when the game starts:
 
 ![Final result](http://drakkashi.com/aine/assets/github/final1.png)
 
-The resolution is smaller than the default, for it to better fit this page. See _Advanced: Customizing the GUI_ on how to change the resolution of the Engine.
+>The resolution is smaller than the default, for it to better fit this page. See _Advanced: Customizing the GUI_ on how to change the resolution of the Engine.
 
 In this guide you have been taught:
 
