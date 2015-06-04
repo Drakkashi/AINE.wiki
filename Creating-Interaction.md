@@ -73,7 +73,7 @@ We will use this event to set a description for the Player object:
 
 >The `print()` function should output the value of the `desc` property to the Console at start-up, if open. `//` is a comment operator, and the remaining text on the same like after the operator will be ignored by the Engine. This comment is stating what the output should look like for this example. For more details on comment operators, see <http://www.drakkashi.com/aine/ref/comment.php>.
 
-You can also perform mathematical computatons with the `Game_Start` event listener:
+You can also perform mathematical computatons, at start-up, with the `Game_Start` event listener:
 
     Event: Game_Start {
         ...
