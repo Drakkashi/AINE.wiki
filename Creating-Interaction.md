@@ -82,7 +82,7 @@ You can also perform mathematical computatons, at start-up, with the `Game_Start
             // num is 55
     }
 
-See _Advanced: Creating Interaction II_ for many more useful ways to use the `Game_Start` event listener.
+See _Advanced: Creating Interaction II_ for many, more useful, ways to use the `Game_Start` event listener.
 
 For more details on the `Game_Start` event listener, see <http://www.drakkashi.com/aine/ref/game_start.php>.
 
