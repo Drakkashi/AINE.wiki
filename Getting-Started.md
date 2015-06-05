@@ -281,7 +281,7 @@ Start by creating 2 Character objects:
         gender: "female"
     }
 
-    Character: char1 {
+    Character: char2 {
         gender: "male"
     }
 
