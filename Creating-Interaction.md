@@ -86,7 +86,7 @@ For more details on the `Game_Start` event listener, see <http://www.drakkashi.c
 
 ## Leave- and enter events
 
-There are two types of leave- and enter event listeners. There are the `Enter_Room` and `Leave_Room` event listeners, which triggers whenever the player enters or leaves a room where the object with the events is present, respectively. Then there are the `Enter_Room_First` and `Leave_Room_First` event listeners, which only triggers the first time the previous conditions are true.
+There are two types of leave- and enter event listeners. There are the `Leave_Room` and `Enter_Room` event listeners, which triggers whenever the player leaves or enters a room where the object, with the events, is present, respectively. Then there are the `Leave_Room_First` and `Enter_Room_First` event listeners, which only triggers the first time the previous conditions are true.
 
 If an `Enter_Room_First` event triggers, then an `Enter_Room` event for the same object will not trigger also. Same goes for leave events. For this example we will make an `Enter_Room_First` event which triggers the `Enter_Room` event manually.
 
@@ -106,9 +106,9 @@ If an `Enter_Room_First` event triggers, then an `Enter_Room` event for the same
 
 >`trigger()` triggers the event of the object with the parsed event listener manually. For more details on `trigger()`, see <http://www.drakkashi.com/aine/ref/trigger.php>.
 
-It is important to understand that leave- and enter events will also trigger when you enter or leave a room, as the player will always be present in these cases. Whereas if you have leave- and enter events on an item, these events will trigger only if the item is present in the room the player enters or leaves. Meaning if the player is carrying the item, it will be the same if the events where in the Player object, as the item will now always follow the player around, etc.
+It is important to understand that leave- and enter events will always trigger when you leave or enter a room, if placed within the Player object, as the player will always be present in these cases. Whereas if you have leave- and enter events in an item, these events will trigger only if the item is present in the room the player leaves or enters. Meaning if the player is carrying the item, it will be the same if the events were in the Player object, as the item will now always follow the player around, etc.
 
-It is also important to understand the time at which these events trigger, exactly, because there is a method on the Player object named `moveTo()`, and another on the Room object named `enter()`, which can be used to move the player around. If a `Leave_Room` event moves the player to another room, then the `Enter_Room` event of the room the player was moving towards before being moved again will not trigger. Additionally, the `moveTo()` method never triggers any leave- or enter events, while the `enter()` method always does.
+It is also useful to know the time at which these events trigger, exactly, because there is a method on the Player object named `moveTo()`, and another on the Room object named `enter()`, which can be used to move the player around. If a `Leave_Room` event moves the player to another room, then the `Enter_Room` event of the room the player was moving towards before being moved again will not trigger. Additionally, the `moveTo()` method never triggers any leave- or enter events, while the `enter()` method always does.
 
 For more details on `moveTo()`, see <http://www.drakkashi.com/aine/ref/moveto.php>.
 
