@@ -8,14 +8,14 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 2. [Using event listeners](#using-event-listeners)
     1. [Game start events](#game-start-events)
     2. [Leave- and enter events](#leave--and-enter-events)
-3. _Creating custom events_
-    1. _Item examples_
-        1. _Take/Drop_
-        2. _Wear/Remove_
-        3. _Container_
-    2. _Basic conversation_
-    3. _Branched events_
-4. _Summary_
+3. [Creating custom events](#creating-custom-events)
+4. [Examples](#examples)
+    1. [Basic conversation](#basic-conversation)
+    2. _Branched events_
+    3. _Take/Drop/Give_
+    4. _Wear/Remove_
+    5. _Container_
+5. _Summary_
 
 ---
 
@@ -71,7 +71,7 @@ We will use this event to set a description for the Player object:
 
 >When using a property of the parent object, you do not need to prefix the property with the instance name of the object, as you can see with `desc` in this example. This is otherwise required for the Engine to know which object to read the property from, as with the `name` property of the items.
 
->The `print()` function should output the value of the `desc` property to the Console at start-up, if open. `//` is a comment operator, and the remaining text on the same like after the operator will be ignored by the Engine. This comment is stating what the output should look like for this example. For more details on comment operators, see <http://www.drakkashi.com/aine/ref/comment.php>.
+>The `print()` function should output the value of the `desc` property to the Console at start-up, if open. `//` is a comment operator, and the remaining text on the same like after the operator will be ignored by the Engine. This comment is stating what the output should look like for this example.
 
 You can also perform mathematical computatons, at start-up, with the `Game_Start` event listener:
 
@@ -81,8 +81,6 @@ You can also perform mathematical computatons, at start-up, with the `Game_Start
         num = 5 + 5*10
             // num is 55
     }
-
-See _Advanced: Creating Interaction II_ for many, more useful, ways to use the `Game_Start` event listener.
 
 For more details on the `Game_Start` event listener, see <http://www.drakkashi.com/aine/ref/game_start.php>.
 
@@ -112,8 +110,35 @@ It is important to understand that leave- and enter events will also trigger whe
 
 It is also important to understand the time at which these events trigger, exactly, because there is a method on the Player object named `moveTo()`, and another on the Room object named `enter()`, which can be used to move the player around. If a `Leave_Room` event moves the player to another room, then the `Enter_Room` event of the room the player was moving towards before being moved again will not trigger. Additionally, the `moveTo()` method never triggers any leave- or enter events, while the `enter()` method always does.
 
-For more details on the `moveTo()` method, see <http://www.drakkashi.com/aine/ref/moveto.php>.
-For more details on the `enter()` method, see <http://www.drakkashi.com/aine/ref/enterroom.php>.
+For more details on `moveTo()`, see <http://www.drakkashi.com/aine/ref/moveto.php>.
 
-You can see more information of the leave- and enter events at <http://www.drakkashi.com/aine/references.php>.
+For more details on `enter()`, see <http://www.drakkashi.com/aine/ref/enterroom.php>.
 
+You can find more information on the leave- and enter events at <http://www.drakkashi.com/aine/references.php>.
+
+# Creating custom events
+
+Custom events represent actions for the given object, which the player can perform, in order to interact with that particular object. By default, custom events will be displayed as a list of options, when the player clicks the object on the GUI.
+
+For creating a custom event, simply write a String text to the event identifier, instead of an event listener:
+
+    Room: someRoom {
+        desc: "This i a room!"
+        ...
+
+        Event: "Examine" {
+            display(desc)
+        }
+    }
+
+This is a simple example of a custom event. Now, if the player clicks on the room, an option to examine the room will be displayed. If the player clicks on the event from the list, then the event will be triggered. In this case, displaying the description of the room.
+
+Otherwise custom events are similar to events using event listeners, and can also be triggered manually using `trigger()`, see <http://www.drakkashi.com/aine/ref/trigger.php>.
+
+Custom events will be listed in the order they are declared, so the upper most declared custom event will also be the upper most in the list. Events using event listeners will not show in the list.
+
+# Examples
+
+You now know the basics of how to use event listeners and custom events, which means you are now ready to learn how to use events, in order to make interaction more common interactions in your game.
+
+## Basic conversation
