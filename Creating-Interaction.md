@@ -146,6 +146,8 @@ Otherwise custom events are similar to events using event listeners, and can als
 
 >Custom events will be listed in the order they are declared, so the upper most declared custom event will also be the upper most in the list. Events using event listeners will not show in the list.
 
+For more details on custom events, see <http://www.drakkashi.com/aine/ref/event.php>.
+
 # Examples
 
 You now know the basics of how to use event listeners and custom events, so you are ready to learn how to use events, in order to make more common interactions in your game.
