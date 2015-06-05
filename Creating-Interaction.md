@@ -7,7 +7,7 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 1. [Introduction to Event objects](#introduction-to-event-objects)
 2. [Using event listeners](#using-event-listeners)
     1. [Game start events](#game-start-events)
-    2. [Enter- and leave events](#enter--and-leave-events)
+    2. [Leave- and enter events](#leave--and-enter-events)
 3. _Creating custom events_
     1. _Item examples_
         1. _Take/Drop_
@@ -86,4 +86,34 @@ See _Advanced: Creating Interaction II_ for many, more useful, ways to use the `
 
 For more details on the `Game_Start` event listener, see <http://www.drakkashi.com/aine/ref/game_start.php>.
 
-## Enter- and leave events
+## Leave- and enter events
+
+There are two types of leave- and enter event listeners. There are the `Enter_Room` and `Leave_Room` event listeners, which triggers whenever the player enters or leaves a room where the object with the events is present, respectively. Then there are the `Enter_Room_First` and `Leave_Room_First` event listeners, which only triggers the first time the previous conditions are true.
+
+If an `Enter_Room_First` event triggers, then an `Enter_Room` event for the same object will not trigger also. Same goes for leave events. For this example we will make an `Enter_Room_First` event which triggers the `Enter_Room` event manually.
+
+    Player: {
+        ...
+
+        Event: Enter_Room_First {
+            trigger(Enter_Room);
+        }
+
+        Event: Enter_Room {
+            
+        }
+    }
+
+>`trigger()` is a method shared by all normal object types. Methods are functions which are called to through an object, and which normaly effects that same object directly. When calling to a property or method of the parent object (the object which the Event object is declared within), it is unnecessary to write the object as a prefix to the property or method. For more information, see <http://www.drakkashi.com/aine/ref/this.php>.
+
+>`trigger()` triggers the event of the object with the parsed event listener manually. For more details on `trigger()`, see <http://www.drakkashi.com/aine/ref/trigger.php>.
+
+It is important to understand that leave- and enter events will also trigger when you enter or leave a room, as the player will always be present in these cases. Whereas if you have leave- and enter events on an item, these events will trigger only if the item is present in the room the player enters or leaves. Meaning if the player is carrying the item, it will be the same if the events where in the Player object, as the item will now always follow the player around, etc.
+
+It is also important to understand the time at which these events trigger, exactly, because there is a method on the Player object named `moveTo()`, and another on the Room object named `enter()`, which can be used to move the player around. If a `Leave_Room` event moves the player to another room, then the `Enter_Room` event of the room the player was moving towards before being moved again will not trigger. Additionally, the `moveTo()` method never triggers any leave- or enter events, while the `enter()` method always does.
+
+For more details on the `moveTo()` method, see <http://www.drakkashi.com/aine/ref/moveto.php>.
+For more details on the `enter()` method, see <http://www.drakkashi.com/aine/ref/enterroom.php>.
+
+You can see more information of the leave- and enter events at <http://www.drakkashi.com/aine/references.php>.
+
