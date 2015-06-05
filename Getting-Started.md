@@ -338,7 +338,7 @@ Place the "charItem" on the female character, and the "roomItem" in the starting
         ...
 
         chars: [char1,char2]
-        item: roomItem
+        items: roomItem
     }
 
     Character: char1 {
