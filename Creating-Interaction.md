@@ -11,11 +11,10 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 3. [Creating custom events](#creating-custom-events)
 4. [Examples](#examples)
     1. [Basic conversation](#basic-conversation)
-    2. _Branched events_
-    3. _Take/Drop/Give_
-    4. _Wear/Remove_
-    5. _Container_
-6. _Summary_
+    2. _Take/Drop/Give_
+    3. _Wear/Remove_
+    4. _Container_
+5. _Summary_
 
 ---
 
