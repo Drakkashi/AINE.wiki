@@ -113,8 +113,6 @@ For more details on `moveTo()`, see <http://www.drakkashi.com/aine/ref/moveto.ph
 
 For more details on `enter()`, see <http://www.drakkashi.com/aine/ref/enterroom.php>.
 
-You can find more information on the leave- and enter events at <http://www.drakkashi.com/aine/references.php>.
-
 # Creating custom events
 
 Custom events represent actions for the given object, which the player can perform, in order to interact with that particular object. By default, custom events will be displayed as a list of options, when the player clicks the object on the GUI.
@@ -145,8 +143,6 @@ Otherwise custom events are similar to events using event listeners, and can als
 ![List of custom events](http://drakkashi.com/aine/assets/github/custom_events.png)
 
 >Custom events will be listed in the order they are declared, so the upper most declared custom event will also be the upper most in the list. Events using event listeners will not show in the list.
-
-For more details on custom events, see <http://www.drakkashi.com/aine/ref/event.php>.
 
 # Examples
 
