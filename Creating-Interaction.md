@@ -15,7 +15,7 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
     3. _Take/Drop/Give_
     4. _Wear/Remove_
     5. _Container_
-5. _Summary_
+6. _Summary_
 
 ---
 
@@ -73,7 +73,7 @@ We will use this event to set a description for the Player object:
 
 >The `print()` function should output the value of the `desc` property to the Console at start-up, if open. `//` is a comment operator, and the remaining text on the same like after the operator will be ignored by the Engine. This comment is stating what the output should look like for this example.
 
-You can also perform mathematical computatons, at start-up, with the `Game_Start` event listener:
+You can also perform mathematical computatons at start-up with the `Game_Start` event listener:
 
     Event: Game_Start {
         ...
@@ -122,23 +122,33 @@ Custom events represent actions for the given object, which the player can perfo
 
 For creating a custom event, simply write a String text to the event identifier, instead of an event listener:
 
-    Room: someRoom {
-        desc: "This i a room!"
+    Character: char1 {
+        desc: "A red haired woman."
         ...
 
         Event: "Examine" {
             display(desc)
         }
+
+        Event: "option2" {
+        }
+
+        Event: "option3" {
+        }
     }
 
-This is a simple example of a custom event. Now, if the player clicks on the room, an option to examine the room will be displayed. If the player clicks on the event from the list, then the event will be triggered. In this case, displaying the description of the room.
+>This is a simple example with 3 custom events
+
+Now if the player clicks on the female character, an option to examine the character will be displayed. If the player clicks on the event from the list, then the event will trigger. In this case, displaying the description of the female character.
 
 Otherwise custom events are similar to events using event listeners, and can also be triggered manually using `trigger()`, see <http://www.drakkashi.com/aine/ref/trigger.php>.
 
-Custom events will be listed in the order they are declared, so the upper most declared custom event will also be the upper most in the list. Events using event listeners will not show in the list.
+![List of custom events](http://drakkashi.com/aine/assets/github/custom_events.png)
+
+>Custom events will be listed in the order they are declared, so the upper most declared custom event will also be the upper most in the list. Events using event listeners will not show in the list.
 
 # Examples
 
-You now know the basics of how to use event listeners and custom events, which means you are now ready to learn how to use events, in order to make interaction more common interactions in your game.
+You now know the basics of how to use event listeners and custom events, so you are ready to learn how to use events, in order to make more common interactions in your game.
 
 ## Basic conversation
