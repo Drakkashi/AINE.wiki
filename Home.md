@@ -17,7 +17,7 @@ The Advanced guides are for adept programmers and authors who want to take their
 * [Getting Started](wiki/Getting-Started)
 * [Basic: Creating Interaction](wiki/Creating-Interaction)
 * _Basic: Displaying text and images_
-* _Basic: Playing sound and music_
+* _Basic: Sound and music_
 * _Basic: Optimized programming_
 * _Advanced: Creating Interaction II_
 * _Advanced: Customizing the GUI_
