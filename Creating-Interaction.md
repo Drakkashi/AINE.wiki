@@ -11,7 +11,7 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 3. [Creating custom events](#creating-custom-events)
 4. [Examples](#examples)
     1. [Basic conversation](#basic-conversation)
-    2. [Take/Drop](#take/drop)
+    2. [Take/Drop](#takedrop)
     3. _Wear/Remove_
     4. _Give_
     5. _Container_
