@@ -200,6 +200,8 @@ Next we wish to put some code into our Event objects, so we can display a conver
 
 >For more details on `disableEvent()`, see <http://www.drakkashi.com/aine/ref/disableevent.php>.
 
+>`this` is an operator which refers to the parent object of the event. In this case the `this` refers to `char1`. For more details on `this`, see <http://www.drakkashi.com/aine/ref/this.php>.
+
 Now that we have the character asking a question back, we should give the player a few replies to pick from:
 
     Character: char1 {
