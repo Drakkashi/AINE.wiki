@@ -11,9 +11,10 @@ This guide will continue from the previous guide, [Gettting Started](getting-sta
 3. [Creating custom events](#creating-custom-events)
 4. [Examples](#examples)
     1. [Basic conversation](#basic-conversation)
-    2. _Take/Drop/Give_
+    2. [Take/Drop](#take/drop)
     3. _Wear/Remove_
-    4. _Container_
+    4. _Give_
+    5. _Container_
 5. _Summary_
 
 ---
@@ -149,3 +150,80 @@ Otherwise custom events are similar to events using event listeners, and can als
 You now know the basics of how to use event listeners and custom events, so you are ready to learn how to use events, in order to make more common interactions in your game.
 
 ## Basic conversation
+
+We will use custom events, in order to create some basic conversation with the female character. It is time we introduce another way of declaring events; for declaring events which are not enabled at game start:
+
+    Character: char1 {
+        ...
+
+        Event: ["option3",false] {
+        }
+    }
+
+>You can declare a list as the identifier of an Event object. The Engine expects the first entry to be the actual identifier for the Event object; an event listener for those types of events, and a String for custom events. The second entry should be either `true` or  `false`, and defines whether the event is enabled at game start.
+
+When creating dynamic conversation it is useful to have different conversation actions which can be toggled depending on where the player is with the given character.
+
+We will now change the name of our second custom event to "Greet", and third custom event to "Ask her name":
+
+    Event: "Greet" {
+    }
+
+    Event: ["Ask her name",false] {
+    }
+
+![List of custom events](http://drakkashi.com/aine/assets/github/basic_conversation.png)
+
+>Custom events which are disabled will not show on the list.
+
+Next we wish to put some code into our Event objects, so we can display a conversation when the player clicks on these actions.
+
+    Event: "Greet" {
+        displaySpeech("Greetings my lady.",null,player);
+        displaySpeech("Greetings sir, may I help you with anything?.",null,this);
+        disableEvent("Greet");
+        enableEvent("Ask her name");
+    }
+
+    Event: ["Ask her name",false] {
+        displaySpeech("What's the name of such a fair lady?",null,player);
+        displaySpeech("You my call me Stephernie. What's your name, traveler?",null,this);
+    }
+
+>`displaySpeech()` is a function which displays text with an image of the person attached to the text box, in addition to the text scrolling to insinuate speech. The first argument parsed to the function is the text, the second is for using an image as background, in this case `null`, and the third is the object of the person to display. For more details on `displaySpeech()`, see <http://www.drakkashi.com/aine/ref/displayspeech.php>.
+
+![List of custom events](http://drakkashi.com/aine/assets/github/basic_conversation_greet.png)
+
+>`enableEvent()` and `disableEvent()` are methods which enables and disables events with the parsed identifier, respectively. In this case it is used to hide the first option from the list, and show the second option in its place.
+
+>For more details on `enableEvent()`, see <http://www.drakkashi.com/aine/ref/enableevent.php>.
+
+>For more details on `disableEvent()`, see <http://www.drakkashi.com/aine/ref/disableevent.php>.
+
+Now that we have the character asking a question back, we should give the player a few replies to pick from:
+
+    Character: char1 {
+        ...
+
+        Event: ["Ask her name",false] {
+            ...
+
+            disableEvent("Ask her name");
+            enableEvent("Give her your name");
+            enableEvent("Refuse!");
+        }
+
+        Event: ["Give her your name",false] {
+            displaySpeech("A fair request, indeed. Thou may call me " + player.name + ".",null,player)
+            displaySpeech("And I shall, " + player.name + ". Now that we are properly introduced, may I ask your true agenda?",null,this)
+        }
+
+        Event: ["Refuse!",false] {
+            displaySpeech("Good riddance!",null,player)
+            displaySpeech("My, such rudenss!",null,this)
+        }
+    }
+
+This should give you the gist of how to make basic conversation. See _Basic: Displaying text and images_ for more ways to show text, and images.
+
+## Take/Drop
